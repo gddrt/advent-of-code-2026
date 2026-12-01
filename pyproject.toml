@@ -1,0 +1,18 @@
+[project]
+name = "advent-of-code-2026"
+version = "0.1.0"
+description = "Advent of Code 2026"
+readme = "README.md"
+requires-python = ">=3.15"
+authors = [{ name = "Ryan Geddert", email = "ryan@gddrt.com" }]
+dependencies = []
+
+[project.scripts]
+2026 = "_2026:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "_2026"

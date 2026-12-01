@@ -1,0 +1,5 @@
+__pycache__
+.DS_Store
+
+# Inputs are not supposed to be shared
+input.txt
