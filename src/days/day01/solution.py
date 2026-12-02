@@ -2,7 +2,7 @@ from collections import Counter
 from math import prod
 
 
-def solution(descending=True) -> int:
+def solution(descending: bool) -> int:
     with open("input.txt", "r") as f:
         lines = [int(x) for x in f]
 
