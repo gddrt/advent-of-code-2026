@@ -1,5 +1,7 @@
 __pycache__
 .DS_Store
+.ruff_cache
+.venv
 _2026
 # Inputs are not supposed to be shared
 input.txt

@@ -18,9 +18,9 @@ def solution(descending: bool) -> int:
     return prod([x[0] for x in tops])
 
 
-def partOne() -> int:
+def part_one() -> int:
     return solution(True)
 
 
-def partTwo() -> int:
+def part_two() -> int:
     return solution(False)
