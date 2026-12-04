@@ -51,6 +51,7 @@ def find_shortest_sequence(barcode: str) -> int:
 
 
 def part_one() -> int:
+    # Add up the sequence length for each barcode in the input
     return reduce(lambda a, x: a + find_shortest_sequence(x), get_input(), 0)
 
 
