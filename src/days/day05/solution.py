@@ -10,9 +10,6 @@ def get_input() -> list[str]:
 # Button definitions
 # All buttons have (i)nitial value and arguments
 def append(i: int, x: int) -> int:
-    if i == 0:
-        return x
-
     return i * 10 + x
 
 
@@ -37,7 +34,6 @@ def backspace(i: int) -> int:
     return floor(i / 10)
 
 
-# Button class
 class Button:
     def __init__(self, func, *args):
         self.args = args
@@ -46,11 +42,11 @@ class Button:
     def exec(self, value):
         return self.func(value, *self.args)
 
-    def __str__(self):
-        return str(self.func) + str(self.args)
-
 
 def get_buttons() -> list[Button]:
+    """
+    Parse the input and return a list of Button instances
+    """
     buttons = []
     for button in get_input():
         if button == "[oct]":
@@ -59,6 +55,9 @@ def get_buttons() -> list[Button]:
         if button == "[bksp]":
             buttons.append(Button(backspace))
             continue
+
+        # Regex parses out (digit)? (symbol)? (digit).
+        # First two match groups are optional.
         matches = re.match(r"^\[(\d+)?(\*|/|->)?(\d+)\]$", button)
         if matches[2] == "*":
             buttons.append(Button(multiply, int(matches[3])))
@@ -69,7 +68,9 @@ def get_buttons() -> list[Button]:
         if matches[2] == "->":
             buttons.append(Button(replace, int(matches[1]), int(matches[3])))
             continue
+        # No symbol means it's the append button, eg. [1]
         buttons.append(Button(append, int(matches[3])))
+
     return buttons
 
 
