@@ -31,21 +31,18 @@ def parse_input() -> dict[str, set[str]]:
         return all_connections
 
 
-def get_grid_distances() -> dict[str, int]:
+def get_grid_distances(
+    all_connections: dict[str, set[str]], origins: set[str]
+) -> dict[str, int]:
     """
-    This can be solved by applying Djikstra's algorithm.
-    Assume the lights are in a square grid.
-    The center light is the one orthagonally furthest from the corners.
-    Corners can be identified by having only two connections.
-    Use each corner as a start point (d = 0), and each connection
-    a distance of 1.
+    Given a list of connections (our input), and a set of origins
+    (IDs corresponding to distance 0), calculate the orthagonal distance
+    of each node ID from its nearest origin.
     """
-
     distances: dict[str, int] = {}
-    all_connections = parse_input()
 
     # Our starting stack are the four corners.
-    stack = {k for k, v in all_connections.items() if len(v) == 2}
+    stack = {*origins}
     for k in stack:
         distances[k] = 0
 
@@ -76,10 +73,48 @@ def get_grid_distances() -> dict[str, int]:
 
 def part_one() -> str:
     # After evaluating our input, the center will be the single node
-    # with the greatest distance.
+    # with the greatest distance from the corners.
+    # Corners can be identified by having only two connected nodes.
 
-    return max(get_grid_distances().items(), key=lambda x: x[1])[0]
+    connections = parse_input()
+    origins = {k for k, v in connections.items() if len(v) == 2}
+
+    return max(get_grid_distances(connections, origins).items(), key=lambda x: x[1])[0]
 
 
 def part_two():
-    pass
+    """
+    We can use triangulation. We have three nodes with known coordinates.
+    Get the orthagonal distance of our target node from each of the known three.
+    Given the orthagonal distances, generate three lists of each possible coordinate.
+    The solution will be the point that intersects all three.
+    """
+
+    possible_coordinates: list[set[str]] = []
+    known_coordinates: dict[str, (int, int)] = {
+        "1": (47, 30),
+        "2": (29, 59),
+        "3": (56, 35),
+    }
+
+    connections = parse_input()
+
+    for node_id, (x, y) in known_coordinates.items():
+        distances = get_grid_distances(connections, node_id)
+        distance = distances["2026"]
+        print(distance, node_id, distances["1"], distances["2"], distances["3"])
+        possibilities = set()
+        for i in range(distance + 1):
+            inv = distance - i
+            possibilities.update(
+                {
+                    f"{x + i},{y + inv}",
+                    f"{x - i},{y + inv}",
+                    f"{x + i},{y - inv}",
+                    f"{x - i},{y - inv}",
+                }
+            )
+        possible_coordinates.append(possibilities)
+
+    # This doesn't quite work, it returns 8 possible solutions!
+    return set.intersection(*possible_coordinates)
